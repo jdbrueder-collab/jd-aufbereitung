@@ -24,8 +24,8 @@ Ohne Anmeldung arbeitet die App nur auf dem Gerät. Auf localhost ist sie immer 
 
 Testserver aus JD Brain: `.claude/launch.json` → `aufbereitung-app` (Port 8790).
 
-## Noch offen (nur mit Freigabe des Nutzers)
+## Online
 
-- Online stellen (eigenes Repo `jdbrueder-collab/jd-aufbereitung` + GitHub Pages).
-- Lexware-Funktion einspielen: `npx.cmd --yes supabase@3.2.0 functions deploy aufbereitung --project-ref glxnvjpoipcienngybmj` (im Ordner dieser App).
-- Supabase-Speicher prüfen: Videos in voller Qualität sind groß (Dateigrenze des Projekts, Speicherplatz des Tarifs). Zu große Dateien bleiben auf dem Gerät und werden markiert.
+- App: https://jdbrueder-collab.github.io/jd-aufbereitung/ (GitHub Pages aus `main`, Repo `jdbrueder-collab/jd-aufbereitung`, seit 04.12.2026).
+- Lexware-Funktion `aufbereitung` ist im Supabase-Projekt eingespielt (04.12.2026). Neu einspielen: `npx.cmd --yes supabase@3.2.0 functions deploy aufbereitung --remote=glxnvjpoipcienngybmj --use-api --yes` (im Ordner dieser App, nur mit Freigabe des Nutzers).
+- Supabase-Speicher im Blick behalten: Videos in voller Qualität sind groß. Zu große Dateien bleiben auf dem Gerät und werden markiert.
