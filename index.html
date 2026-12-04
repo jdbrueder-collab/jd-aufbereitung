@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>JD Aufbereitung</title>
+<meta name="theme-color" content="#0b0b0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JD Aufbereitung">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header id="kopf"><img src="img/logo-quer.png" alt="JD Brüder" class="logo" data-go="#/"><div id="kopfInfo"></div></header>
+<main id="app"><div class="laden">Lädt …</div></main>
+<nav id="leiste"></nav>
+<div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="katalog.js"></script>
+<script src="kern.js"></script>
+<script src="rechnen.js"></script>
+<script src="auftrag.js"></script>
+<script src="bericht.js"></script>
+<script src="seiten.js"></script>
+</body>
+</html>
