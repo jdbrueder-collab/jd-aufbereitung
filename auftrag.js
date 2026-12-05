@@ -188,7 +188,7 @@ function tabTermin(a) {
   const best = t.start ? `Guten Tag${k.nachname ? " " + (k.anrede ? k.anrede + " " : "") + k.nachname : ""}, wir bestätigen Ihren Termin für Ihren ${fzName(f)} am ${fmtDK(t.start)} um ${fmtT(t.start)} Uhr bei JD Brüder, ${K.firma.zeile}.${t.hol ? " Wir holen das Fahrzeug bei Ihnen ab." : ""} Bitte persönliche Gegenstände vorher aus dem Fahrzeug nehmen. Bis dann! JD Brüder, ${K.firma.tel}` : "";
   return `<div class="card"><h3>Termin</h3>
     <label class="f">Beginn</label><input class="i" type="datetime-local" data-f="auftraege:${a.id}:termin.start" data-typ="zeit" value="${t.start ? isoLokal(t.start) : ""}">
-    <div class="grid2"><div><label class="f">Dauer (Std.)</label><input class="i" inputmode="decimal" data-f="auftraege:${a.id}:termin.dauerH" data-typ="zahl" value="${dauer ?? ""}" placeholder="${p.dauerH || ""}"></div>
+    <div class="grid2 eng"><div><label class="f">Dauer (Std.)</label><input class="i" inputmode="decimal" data-f="auftraege:${a.id}:termin.dauerH" data-typ="zahl" value="${dauer ?? ""}" placeholder="${p.dauerH || ""}"></div>
     <div><label class="f">Abholung durch Kunde</label><input class="i" type="datetime-local" data-f="auftraege:${a.id}:termin.abholung" data-typ="zeit" value="${t.abholung ? isoLokal(t.abholung) : ""}"></div></div>
     ${dauer ? `<div class="small mute" style="margin-top:4px">≈ ${zahl(dauer / 8)} Arbeitstag${dauer > 8 ? "e" : ""} à 8 h</div>` : ""}
     ${wahlFeld("Hol- und Bringservice", `auftraege:${a.id}:termin.hol`, [[true, "Ja"], [false, "Nein"]], t.hol)}
@@ -273,7 +273,7 @@ async function vergleich(vMid, nMid, titel) {
   const [vu, nu] = await Promise.all([origUrl(vMid), origUrl(nMid)]); const vm = S.medien[vMid];
   const ar = vm?.w && vm?.h ? `${vm.w}/${vm.h}` : "4/3";
   ov.innerHTML = `<div class="leiste"><b>${esc(titel || "Vorher / Nachher")}</b><button class="btn sm" data-zu style="background:rgba(255,255,255,.12);color:#fff">✕</button></div>
-    <div class="bildbox" style="padding:0 6px"><div class="vgl" style="aspect-ratio:${ar};max-width:calc((100vh - 170px) * ${ar.replace("/", "/")})"><img src="${vu}"><img class="oben" src="${nu}"><div class="griff"></div><span class="tag" style="left:10px">VORHER</span><span class="tag" style="right:10px">NACHHER</span></div></div>
+    <div class="bildbox" style="padding:0 6px"><div class="vgl" style="aspect-ratio:${ar};max-width:calc((var(--vh) - 170px - var(--safe-t) - var(--safe-b)) * ${ar})"><img src="${vu}"><img class="oben" src="${nu}"><div class="griff"></div><span class="tag" style="left:10px">VORHER</span><span class="tag" style="right:10px">NACHHER</span></div></div>
     <div class="unten"><button class="btn sm pri" data-b="neben">Vergleichsbild nebeneinander</button><button class="btn sm" data-b="ueber">übereinander</button></div>`;
   document.body.appendChild(ov); ov.querySelector("[data-zu]").onclick = () => ov.remove();
   const v = ov.querySelector(".vgl"), ob = v.querySelector(".oben"), gr = v.querySelector(".griff");
@@ -445,7 +445,7 @@ function zeitDialog(z, neu) {
   const d = dialog(`<h2>${neu ? "Zeit nachtragen" : "Zeit korrigieren"}</h2>
     <label class="f">Person</label><select class="i" id="zp">${[...new Set([...e.personen, z.person])].filter(Boolean).map(p => `<option ${p === z.person ? "selected" : ""}>${esc(p)}</option>`).join("")}</select>
     <label class="f">Schritt</label><select class="i" id="zs">${(a.schritte || []).map(s => `<option value="${s.id}" ${s.id === z.schrittId ? "selected" : ""}>${esc(s.name)}</option>`).join("")}</select>
-    <div class="grid2"><div><label class="f">von</label><input class="i" type="datetime-local" id="zv" value="${isoLokal(z.von)}"></div><div><label class="f">bis</label><input class="i" type="datetime-local" id="zb" value="${z.bis ? isoLokal(z.bis) : ""}"></div></div>
+    <div class="grid2 eng"><div><label class="f">von</label><input class="i" type="datetime-local" id="zv" value="${isoLokal(z.von)}"></div><div><label class="f">bis</label><input class="i" type="datetime-local" id="zb" value="${z.bis ? isoLokal(z.bis) : ""}"></div></div>
     <div class="row between" style="margin-top:14px">${neu ? "<span></span>" : `<button class="btn bad sm" data-weg>Löschen</button>`}<button class="btn pri" data-ok>Speichern</button></div>`);
   d.querySelector("[data-ok]").onclick = () => { const von = new Date(d.querySelector("#zv").value).getTime(), bisV = d.querySelector("#zb").value, bis = bisV ? new Date(bisV).getTime() : null; if (!von || (bis && bis < von)) return toast("Zeiten prüfen"); speichern("zeiten", z.id || neuId(), { ...z, person: d.querySelector("#zp").value, schrittId: d.querySelector("#zs").value, von, bis, korrigiert: !neu, nachgetragen: !!neu }); d.zu(); };
   d.querySelector("[data-weg]")?.addEventListener("click", () => { loeschen("zeiten", z.id); d.zu(); });

@@ -304,7 +304,7 @@ async function kameraMitVorlage(vorlageMid, meta, titel = "") {
   const vorlage = vorlageMid ? await origUrl(vorlageMid) || await thumbUrl(vorlageMid) : "";
   const ov = document.createElement("div"); ov.className = "kam";
   ov.innerHTML = `<div class="sucher"><video autoplay playsinline muted></video>${vorlage ? `<img class="geist" src="${vorlage}">` : ""}<div class="raster"></div>
-    <div style="position:absolute;top:calc(10px + var(--safe-t));left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
+    <div style="position:absolute;top:calc(10px + var(--safe-t));left:max(10px,var(--safe-l));right:max(10px,var(--safe-r));display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
       <span class="chip" style="background:rgba(0,0,0,.6);color:#fff">${esc(titel)}</span><button class="btn sm" data-zu style="background:rgba(0,0,0,.6);color:#fff">✕</button></div></div>
     <div class="bedien"><div style="width:110px">${vorlage ? `<div class="tiny">Vorlage</div><input type="range" min="0" max="80" value="38" data-op>` : ""}</div>
     <button class="ausloeser" data-foto aria-label="Foto"></button><div style="width:110px" class="tiny right" data-res></div></div>`;

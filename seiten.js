@@ -266,7 +266,7 @@ function render(weich) {
   out.nach && out.nach($("#app"));
   kopfZeigen(); leisteZeigen(r); bilderNachladen();
   if (weich && letzteSeite === schluessel) scrollTo(0, y);
-  else if (r.anker) setTimeout(() => { const el = document.getElementById(r.anker); if (el) scrollTo(0, el.getBoundingClientRect().top + scrollY - 64); }, 60);
+  else if (r.anker) setTimeout(() => { const el = document.getElementById(r.anker); if (el) scrollTo(0, el.getBoundingClientRect().top + scrollY - ($("#kopf")?.offsetHeight || 56) - 10); }, 60);
   else scrollTo(0, 0);
   letzteSeite = schluessel;
 }
@@ -286,6 +286,24 @@ document.addEventListener("change", e => {
   const o = structuredClone(S[key][id] || {}); setPfad(o, pfad, v); speichern(key, id, o);
 });
 document.addEventListener("input", e => { const el = e.target; if (el.type === "range" && el.dataset.f) { const lbl = el.previousElementSibling?.querySelector("b"); if (lbl) lbl.textContent = tankText(el.value); } });
+/* iPhone/iPad: sichtbaren Bereich (ohne Tastatur) und Kopfhöhe ans CSS geben */
+(() => {
+  const root = document.documentElement.style, vv = window.visualViewport;
+  const tippt = () => { const el = document.activeElement; return !!el && (el.isContentEditable || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || (el.tagName === "INPUT" && !/^(checkbox|radio|range|button|submit|file|color)$/.test(el.type))); };
+  const passen = () => {
+    if (vv) {
+      const lh = document.documentElement.clientHeight, unten = Math.max(0, lh - vv.offsetTop - vv.height);
+      root.setProperty("--vv-h", vv.height + "px"); root.setProperty("--vv-top", vv.offsetTop + "px"); root.setProperty("--vv-unten", unten + "px");
+      document.body.classList.toggle("tastatur", tippt() && unten > 100);
+    }
+    const k = document.getElementById("kopf"); if (k && k.offsetHeight) root.setProperty("--kopf-h", k.offsetHeight + "px");
+  };
+  if (vv) { vv.addEventListener("resize", passen); vv.addEventListener("scroll", passen); }
+  addEventListener("resize", passen); addEventListener("orientationchange", () => setTimeout(passen, 300));
+  document.addEventListener("focusin", () => setTimeout(passen, 350)); document.addEventListener("focusout", () => setTimeout(passen, 350));
+  if (window.ResizeObserver) new ResizeObserver(passen).observe(document.getElementById("kopf"));
+  passen();
+})();
 document.addEventListener("toggle", e => { const k = e.target.dataset?.k; if (k) S.offen = { ...(S.offen || {}), [k]: e.target.open }; }, true);
 // Uhren jede Sekunde
 setInterval(() => {
@@ -296,7 +314,7 @@ setInterval(() => {
 
 /* ---------- Start ---------- */
 (async () => {
-  window.JDA_VERSION = "1.0 · 04.12.2026";
+  window.JDA_VERSION = "1.1 · 05.12.2026";
   S.ich = localStorage.getItem("jdaIch") || ""; S.fuer = S.ich;
   try { await ladenVomGeraet(); } catch (e) { $("#app").innerHTML = `<div class="leer">Gerätespeicher nicht verfügbar (privater Modus?): ${esc(e.message)}</div>`; return; }
   if (!S.ich) S.ich = einst().personen[0] || ""; S.fuer = S.ich;

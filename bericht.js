@@ -19,7 +19,7 @@ const BERICHT_CSS = `<style>
 .ber .skizze-gross{max-width:340px}.ber .skizze-gross .zone{fill:#f3f3f3;stroke:#999}.ber .skizze-gross .glas{fill:#e3ebf3}.ber .skizze-gross .beschr{fill:#888}
 .ber .schad{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
 @media(max-width:640px){.ber{padding:16px}.ber table{font-size:11.5px}.ber .schad{grid-template-columns:1fr}.ber .fotos{grid-template-columns:1fr 1fr}.ber .daten{grid-template-columns:1fr}}
-.ber-knopf{position:sticky;top:0;z-index:5;display:flex;gap:8px;justify-content:center;padding:10px;background:#0b0b0c;border-bottom:1px solid #2a2a2e}
+.ber-knopf{position:sticky;top:0;z-index:5;display:flex;gap:8px;justify-content:center;padding:calc(10px + var(--safe-t)) 10px 10px;margin:-14px calc(-1 * var(--rand-r)) 0 calc(-1 * var(--rand-l));background:#0b0b0c;border-bottom:1px solid #2a2a2e}
 @media print{.ber-knopf{display:none!important}body{background:#fff!important;padding:0!important}.ber{padding:0;max-width:none}@page{margin:14mm}}
 </style>`;
 
