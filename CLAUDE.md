@@ -12,6 +12,7 @@ Reine Web-App (PWA) ohne Build-Schritt, Dateien direkt im Ordner:
 - `auftrag.js` – Auftragsseite mit Reitern Beratung, Termin, Annahme, Arbeit, Abschluss, Medien, Kalkulation; Lexware-Knöpfe.
 - `bericht.js` – Angebot und Zustandsbericht zum Drucken/als PDF, Auswertung.
 - `reel.js` – Reel für Instagram: schneidet Videos/Fotos eines Auftrags im Browser zu einem Hochformat-Video (Canvas + MediaRecorder, MP4 auf iPhone, ohne Ton), mit Beschriftung je Schritt, Vorher/Nachher-Wischer und Logo-Schlussbild. Gespeichert als Medium `satz: "reel"`, Auswahl im Auftrag unter `reel`.
+- `lack.js` – Lackschichtdicke: Fahrzeugskizze je Typ (Limousine, Coupé, Cabrio, Van, Pickup), mehrere Messpunkte je Bauteil, Farbstufen (`LACK_STUFEN`), Vergleich zum Dach, Bericht-Abschnitt. Daten in `annahme.lackMess` (Punkte) und `annahme.lack` (Ø je Bauteil). Bluetooth-Messgerät (NexPTG Professional) über Web Bluetooth (`PTG`): geht in Chrome/Edge und auf dem iPhone nur im Browser Bluefy, nicht in Safari. Das Funkprotokoll ist nicht veröffentlicht, deshalb wird einmal „angelernt“ (bekannter Wert, z. B. Kalibrierplatte 90 µm) und die gefundene Regel in `localStorage.jdaPtgRegel` gemerkt; Protokoll unter ⚙ teilbar.
 - `seiten.js` – Übersicht, Erstgespräch, Kunden, Kalender, Mehr/Einstellungen, Router, Start.
 - `supabase/functions/aufbereitung/` – Server-Funktion für Lexware (Angebot/Rechnung als Entwurf, Artikelpreise). Nutzt Secret `LEXWARE_API_KEY`.
 

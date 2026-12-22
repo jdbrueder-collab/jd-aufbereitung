@@ -16,6 +16,11 @@ const BERICHT_CSS = `<style>
 .ber .hin{background:#f6f2e8;border-left:3px solid #b49759;padding:8px 10px;margin:10px 0;font-size:12px}
 .ber .sig{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:10px}.ber .sig img{height:60px;display:block}.ber .sig div{border-top:1px solid #999;padding-top:4px;font-size:11px;color:#555;margin-top:4px}
 .ber .klein{font-size:10.5px;color:#777}.ber .ok{color:#1d7a46;font-weight:700}
+.ber .lk-ber{display:grid;grid-template-columns:260px 1fr;gap:16px;align-items:start;break-inside:avoid}.ber .lk-skizze{width:100%;display:block}
+.ber .lk-skizze .lk-z path{fill:#f3f3f3;stroke:#999;stroke-width:1.2}.ber .lk-skizze .lk-z.auff path{stroke:#111;stroke-dasharray:4 3;stroke-width:2}.ber .lk-skizze .lk-glas{fill:#e3ebf3;stroke:#ccc}.ber .lk-skizze .lk-rad{fill:#ddd;stroke:#bbb}
+.ber .lk-skizze text{text-anchor:middle;dominant-baseline:central}.ber .lk-skizze .lk-b,.ber .lk-skizze .lk-n{fill:#777;font-size:8px}.ber .lk-skizze .lk-n.d{fill:#111;font-weight:600}.ber .lk-skizze .lk-v{fill:#111;font-size:11px;font-weight:800}.ber .lk-skizze .lk-v.s{font-size:8px}.ber .lk-skizze .lk-m{fill:#222;font-size:7.5px}
+.ber .lk-leg{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:10.5px;color:#555;margin:8px 0 4px}.ber .lk-leg i,.ber .lk-pkt{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+@media (max-width:600px){.ber .lk-ber{grid-template-columns:1fr}}
 .ber .skizze-gross{max-width:340px}.ber .skizze-gross .zone{fill:#f3f3f3;stroke:#999}.ber .skizze-gross .glas{fill:#e3ebf3}.ber .skizze-gross .beschr{fill:#888}
 .ber .schad{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
 @media(max-width:640px){.ber{padding:16px}.ber table{font-size:11.5px}.ber .schad{grid-template-columns:1fr}.ber .fotos{grid-template-columns:1fr 1fr}.ber .daten{grid-template-columns:1fr}}
@@ -71,14 +76,14 @@ function berichtAngebot(a) {
 
 function berichtZustand(a, intern) {
   const e = einst(), n = a.annahme || {}, ab = a.abgabe || {}, ek = a.endkontrolle || {};
-  const sch = schadenListe(a.id); const lack = Object.entries(n.lack || {}).filter(([, v]) => nn(v));
+  const sch = schadenListe(a.id);
   const vor = e.vorherSatz.map(id => ({ id, d: fotoDef(id), v: medium1(a.id, "std", id, "vorher"), n: medium1(a.id, "std", id, "nachher") }));
   const paare = vergleichsPaare(a); const sigA = medium1(a.id, "sig", "annahme"), sigB = medium1(a.id, "sig", "abgabe");
   let h = `<div class="ber">${berKopf(`Fahrzeug-Zustandsbericht${intern ? " (intern)" : ""}`, `Aufbereitungsprotokoll ${esc(a.nr || "")} · erstellt ${fmtDT(Date.now())}`)}
     <h2>Fahrzeug</h2>${berFz(a)}
     <h2>Annahme</h2><div class="daten"><div><span>Datum</span><b>${fmtDT(n.am) || "–"}</b></div><div><span>Kilometerstand</span><b>${n.km != null ? zahl(n.km, 0) + " km" : "–"}</b></div><div><span>Tank / Akku</span><b>${tankText(n.tank)}</b></div><div><span>Schlüssel</span><b>${n.schluessel ?? "–"}</b></div><div><span>Fahrzeugschein</span><b>${n.schein == null ? "–" : n.schein ? "ja" : "nein"}</b></div><div><span>Warnleuchten</span><b>${esc(n.warn || "–")}</b></div><div><span>Gegenstände im Fahrzeug</span><b>${esc(n.wertsachen || "–")}</b></div><div><span>Angenommen von</span><b>${esc(n.von || "–")}</b></div></div>
     ${n.hinweise ? `<div class="hin"><b>Hinweise des Kunden:</b> ${esc(n.hinweise)}</div>` : ""}
-    ${lack.length ? `<h2>Lackschichtdicke (µm)</h2><table><tr>${lack.map(([z]) => `<th>${esc(z)}</th>`).join("")}</tr><tr>${lack.map(([, v]) => `<td>${zahl(v, 0)}${nn(v) > 220 ? " ⚠" : ""}</td>`).join("")}</tr></table><div class="klein">⚠ über 220 µm: Hinweis auf Nachlackierung/Spachtel.</div>` : ""}
+    ${lackBericht(a)}
     <h2>Schadensbild</h2>${sch.length ? `<div class="schad"><div>${skizzeGross("aussen", sch.filter(s => s.ansicht !== "innen").map(s => ({ id: s.id, x: s.x, y: s.y, nr: s.nr, cls: SCH_FARBE[s.phase] || "" })))}${sch.some(s => s.ansicht === "innen") ? skizzeGross("innen", sch.filter(s => s.ansicht === "innen").map(s => ({ id: s.id, x: s.x, y: s.y, nr: s.nr, cls: SCH_FARBE[s.phase] || "" }))) : ""}</div>
       <table><tr><th>Nr.</th><th>Stelle / Art</th><th>festgestellt</th></tr>${sch.map(s => `<tr><td><b>${s.nr}</b></td><td><b>${esc(s.zone)}</b> – ${esc(s.art || "")}${s.schwere ? ` (${esc(s.schwere)})` : ""}${s.notiz ? `<div class="klein">${esc(s.notiz)}</div>` : ""}</td><td class="klein">${s.phase === "annahme" ? "<b>bei Annahme vorhanden</b>" : s.phase === "arbeit" ? "während der Arbeit" : "bei Abgabe"}<br>${fmtDT(s.am)}</td></tr>`).join("")}</table></div>
       <div class="fotos" style="margin-top:10px">${sch.flatMap(s => medienVon(a.id, { satz: "schaden", slot: s.id }).map(m => bImg(m, `Schaden ${s.nr} · ${esc(s.zone)}<br>${beweis(m)}`))).join("")}</div>`

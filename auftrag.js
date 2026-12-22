@@ -345,7 +345,6 @@ ACT.mAnsehen = el => mediumAnsehen(el.dataset.id);
 /* ---------- Annahme ---------- */
 function tabAnnahme(a) {
   const n = a.annahme || {}, f = `auftraege:${a.id}:annahme.`, e = einst();
-  const lack = n.lack || {}; const werte = Object.values(lack).map(nn).filter(Boolean);
   const sigM = medium1(a.id, "sig", "annahme");
   const vorherFehlen = e.vorherSatz.filter(s => !medium1(a.id, "std", s, "vorher")).length;
   return `${n.fertig ? `<div class="hinweis">✓ Fahrzeug angenommen am ${fmtDT(n.am)}${n.von ? " von " + esc(n.von) : ""}. Alles bleibt änderbar.</div>` : ""}
@@ -357,9 +356,7 @@ function tabAnnahme(a) {
     ${wahlFeld("Warnleuchten im Tacho", f + "warn", [["keine", "keine"], ["ja", "ja – siehe Foto"]], n.warn)}
     <label class="f">Wertsachen / Gegenstände im Fahrzeug</label><input class="i" data-f="${f}wertsachen" value="${esc(n.wertsachen || "")}" placeholder="z. B. Kindersitz, Ladekabel, Sonnenbrille">
     <label class="f">Hinweise des Kunden</label><textarea class="i" data-f="${f}hinweise" placeholder="z. B. Steinschlag schon bekannt, Sitzheizung defekt …">${esc(n.hinweise || "")}</textarea>
-    <details class="klapp" data-k="lack${a.id}" ${offen("lack" + a.id)} style="margin-top:12px"><summary><b>Lackschichtdicke messen (µm, freiwillig)</b><span class="small mute">${werte.length ? `${werte.length} Werte · ${Math.min(...werte)}–${Math.max(...werte)} µm` : ""}</span></summary>
-      <div class="grid3" style="margin-top:8px">${K.lackZonen.map(z => { const v = nn(lack[z]); const w = v > 220 ? "bad-t" : v && v < 80 ? "warn-t" : ""; return `<div><label class="f ${w}" style="margin-top:4px">${esc(z)}</label><input class="i" inputmode="numeric" data-f="${f}lack.${z}" data-typ="zahl" value="${lack[z] ?? ""}"></div>`; }).join("")}</div>
-      <div class="tiny mute" style="margin-top:6px">Über 220 µm: wahrscheinlich nachlackiert/gespachtelt (rot). Unter 80 µm: dünn – vorsichtig polieren (gelb).</div></details>
+    ${lackKarte(a)}
   </div>
   <div class="card"><h3>Schadensbild (Beweisfotos)</h3>${schadenKarte(a, "annahme")}</div>
   <div class="card"><h3>Vorher-Fotos</h3><div class="small mute" style="margin-bottom:8px">Immer dieselben Positionen – dann passen später Vorher und Nachher genau zusammen. Tippe auf ein Feld: du siehst, wo du stehen sollst.</div>${shotGrid(a, "std", e.vorherSatz, "vorher")}</div>
