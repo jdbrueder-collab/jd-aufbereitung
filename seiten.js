@@ -314,7 +314,7 @@ setInterval(() => {
 
 /* ---------- Start ---------- */
 (async () => {
-  window.JDA_VERSION = "1.1 · 05.12.2026";
+  window.JDA_VERSION = "1.2 · 22.12.2026";
   S.ich = localStorage.getItem("jdaIch") || ""; S.fuer = S.ich;
   try { await ladenVomGeraet(); } catch (e) { $("#app").innerHTML = `<div class="leer">Gerätespeicher nicht verfügbar (privater Modus?): ${esc(e.message)}</div>`; return; }
   if (!S.ich) S.ich = einst().personen[0] || ""; S.fuer = S.ich;

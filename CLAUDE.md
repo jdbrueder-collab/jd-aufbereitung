@@ -11,6 +11,7 @@ Reine Web-App (PWA) ohne Build-Schritt, Dateien direkt im Ordner:
 - `rechnen.js` – Preis, Zeiten, Nachkalkulation, Erfahrungswerte, Status/nächster Schritt.
 - `auftrag.js` – Auftragsseite mit Reitern Beratung, Termin, Annahme, Arbeit, Abschluss, Medien, Kalkulation; Lexware-Knöpfe.
 - `bericht.js` – Angebot und Zustandsbericht zum Drucken/als PDF, Auswertung.
+- `reel.js` – Reel für Instagram: schneidet Videos/Fotos eines Auftrags im Browser zu einem Hochformat-Video (Canvas + MediaRecorder, MP4 auf iPhone, ohne Ton), mit Beschriftung je Schritt, Vorher/Nachher-Wischer und Logo-Schlussbild. Gespeichert als Medium `satz: "reel"`, Auswahl im Auftrag unter `reel`.
 - `seiten.js` – Übersicht, Erstgespräch, Kunden, Kalender, Mehr/Einstellungen, Router, Start.
 - `supabase/functions/aufbereitung/` – Server-Funktion für Lexware (Angebot/Rechnung als Entwurf, Artikelpreise). Nutzt Secret `LEXWARE_API_KEY`.
 

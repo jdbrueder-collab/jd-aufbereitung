@@ -536,19 +536,20 @@ ACT.lexRechnung = async el => busy(el, async () => {
 });
 
 /* ---------- Medien des Auftrags ---------- */
-const SATZ_NAME = { erst: "Erstaufnahme", std: "Fahrzeug", schritt: "Arbeitsschritte", schaden: "Schäden", sig: "Unterschriften", frei: "Weitere" };
+const SATZ_NAME = { reel: "Instagram-Reels", erst: "Erstaufnahme", std: "Fahrzeug", schritt: "Arbeitsschritte", schaden: "Schäden", sig: "Unterschriften", frei: "Weitere" };
 function tabMedien(a) {
   const l = medienVon(a.id); const gr = l.reduce((s, m) => s + (m.groesse || 0), 0);
   const nichtOben = l.filter(m => m.cloud && m.cloud !== "ok").length;
-  const satzListe = ["erst", "std", "schritt", "schaden", "frei", "sig"];
+  const satzListe = ["reel", "erst", "std", "schritt", "schaden", "frei", "sig"];
   return `<div class="card"><div class="row between"><div><b>${l.length}</b> Dateien · ${groesse(gr)}<div class="tiny mute">${l.filter(m => m.video).length} Videos · Originale in voller Qualität${S.cloud.an ? nichtOben ? ` · <span class="warn-t">${nichtOben} noch nicht in der Cloud</span>` : " · alles in der Cloud" : " · nur auf diesem Gerät"}</div></div></div>
     <div class="grid2" style="margin-top:10px"><button class="btn pri" data-act="zip">Alles als ZIP sichern</button><button class="btn" data-act="freiFoto">+ Foto / Video</button></div>
     <div class="tiny mute" style="margin-top:8px">Die ZIP enthält die unveränderten Originale, sortiert nach Ordnern (Erstaufnahme, Vorher, Nachher, Schritte, Schäden). Einzelne Dateien: antippen → „Sichern / Teilen“ (iPhone: „Bild sichern“ legt es in die Fotos).</div></div>
+    <div class="card"><div class="row between nowrap" style="gap:12px"><div><b>Reel für Instagram</b><div class="tiny mute">Die App schneidet aus den Videos und Fotos dieses Auftrags ein Hochformat-Video mit Beschriftung und Logo.</div></div><button class="btn pri" data-act="reel" style="flex:none">🎬 Reel schneiden</button></div></div>
     ${satzListe.map(s => { const ms = l.filter(m => m.satz === s); if (!ms.length) return ""; return `<div class="card"><h3>${SATZ_NAME[s]} <span class="small mute">${ms.length}</span></h3><div class="shots">${ms.map(m => `<div class="shot voll" data-act="mAnsehen" data-id="${m.id}"><img data-mid="${m.id}">${m.video ? '<span class="vid">▶ Video</span>' : m.seite ? `<span class="badge">${m.seite}</span>` : ""}<div class="lbl">${esc(m.label || fotoDef(m.slot).name || "")}</div></div>`).join("")}</div></div>`; }).join("")}`;
 }
 ACT.freiFoto = () => aufnehmen({ auftragId: aktA().id, satz: "frei", slot: "frei", label: "Weiteres" }, { beides: true, kamera: false, mehrere: true });
 ACT.zip = async el => busy(el, async () => {
-  const a = aktA(), f = fzVon(a); const l = medienVon(a.id); const ord = m => ({ erst: "01_Erstaufnahme", std: m.seite === "nachher" ? "03_Nachher" : "02_Vorher", schritt: "04_Arbeitsschritte", schaden: "05_Schaeden", frei: "06_Weitere", sig: "07_Unterschriften" })[m.satz] || "06_Weitere";
+  const a = aktA(), f = fzVon(a); const l = medienVon(a.id); const ord = m => ({ reel: "00_Instagram", erst: "01_Erstaufnahme", std: m.seite === "nachher" ? "03_Nachher" : "02_Vorher", schritt: "04_Arbeitsschritte", schaden: "05_Schaeden", frei: "06_Weitere", sig: "07_Unterschriften" })[m.satz] || "06_Weitere";
   const eintraege = []; let fehlt = 0;
   for (const m of l) { const b = await origBlob(m.id); if (!b) { fehlt++; continue; } eintraege.push({ name: `${ord(m)}/${mediumDateiname(m)}`, blob: b }); }
   if (!eintraege.length) throw new Error("Keine Originale auf diesem Gerät.");

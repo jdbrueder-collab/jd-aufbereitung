@@ -221,3 +221,17 @@ details.klapp[open]>summary::after{transform:rotate(180deg)}
 .lauf-band{position:sticky;top:calc(var(--kopf-h) - 4px);z-index:25;display:flex;align-items:center;gap:10px;background:#123323;border:1px solid #2f6b4b;color:#dff5e8;border-radius:12px;padding:8px 12px;margin-bottom:10px;cursor:pointer}
 
 .tabs-zeile{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 calc(-1 * var(--rand-r)) 12px calc(-1 * var(--rand-l));padding:0 var(--rand-r) 0 var(--rand-l);scrollbar-width:none}.tabs-zeile::-webkit-scrollbar{display:none}
+/* Reel für Instagram */
+.reel-z{display:flex;gap:9px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+.reel-z.aus{opacity:.45}
+.reel-z>input[type=checkbox]{width:22px;height:22px;margin:13px 0 0;flex:none;accent-color:var(--gold)}
+.reel-z .ava{width:64px;height:48px;flex:none;border-radius:8px;overflow:hidden;position:relative;background:var(--bg)}
+.reel-z .ava img{width:100%;height:100%;object-fit:cover}
+.reel-z .vid{position:absolute;top:3px;left:3px;background:rgba(0,0,0,.6);border-radius:5px;padding:0 4px;font-size:10px;color:#fff}
+.reel-zahlen{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin-top:5px}
+.reel-zahlen .mini{display:inline-block;width:54px;min-height:30px;padding:3px 6px;margin:0 2px}
+.reel-pf{display:flex;flex-direction:column;gap:4px;flex:none}
+.reel-pf .btn{min-width:38px;padding:4px 0}
+.reel-cv{display:block;width:min(100%,270px);aspect-ratio:9/16;margin:10px auto;border-radius:14px;background:#000;border:1px solid var(--line);object-fit:contain}
+.reel-spur{height:8px;border-radius:4px;background:var(--bg3);overflow:hidden;margin:8px 0}
+.reel-spur i{display:block;height:100%;background:var(--gold);border-radius:4px}
